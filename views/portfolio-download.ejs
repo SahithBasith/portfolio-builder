@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/portfolio-download.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="download-container">
+        <div class="download-card">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h1>Download Complete!</h1>
+            <p>Your portfolio has been successfully generated and is ready for download.</p>
+            
+            <div class="file-info">
+                <div class="info-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <div>
+                        <h3>Portfolio PDF</h3>
+                        <p>portfolio_<%= user.full_name?.replace(/\s+/g, '_') || 'user' %>.pdf</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-palette"></i>
+                    <div>
+                        <h3>Template Used</h3>
+                        <p><%= template.replace('-', ' ') %></p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-calendar"></i>
+                    <div>
+                        <h3>Generated On</h3>
+                        <p><%= new Date().toLocaleDateString('en-US', { 
+                            weekday: 'long', 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric' 
+                        }) %></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="download-actions">
+                <a href="/dashboard" class="btn-secondary">
+                    <i class="fas fa-home"></i> Back to Dashboard
+                </a>
+                <a href="/portfolio/preview" class="btn-primary">
+                    <i class="fas fa-eye"></i> View Portfolio
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/portfolio-builder.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="builder-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-file-contract"></i>
+                    <h1>Portfolio<span>Builder</span></h1>
+                </div>
+                
+                <div class="builder-progress">
+                    <div class="progress-step active">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Template</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step active">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Basic Info</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Experience</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Education</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step">
+                        <div class="step-number">5</div>
+                        <div class="step-label">Preview</div>
+                    </div>
+                </div>
+                
+                <div class="user-menu">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name"><%= user.full_name || user.email.split('@')[0] %></span>
+                            <span class="user-email"><%= user.email %></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Builder Content -->
+    <main class="builder-container">
+        <div class="container">
+            <div class="builder-layout">
+                <!-- Left Panel: Form Inputs -->
+                <div class="form-panel">
+                    <div class="form-header">
+                        <h2><i class="fas fa-edit"></i> Build Your Portfolio</h2>
+                        <p class="template-badge">
+                            <i class="fas fa-palette"></i> Template: 
+                            <span class="template-name"><%= template.replace('-', ' ') %></span>
+                        </p>
+                    </div>
+
+                    <form id="portfolioForm">
+                        <!-- Personal Information Section -->
+                        <div class="form-section active" id="personalSection">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div>
+                                    <h3>Personal Information</h3>
+                                    <p>Basic details about yourself</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fullName">
+                                    <i class="fas fa-user"></i> Full Name *
+                                </label>
+                                <input type="text" id="fullName" name="full_name" required 
+                                       value="<%= user.full_name || '' %>"
+                                       placeholder="John Doe">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="jobTitle">
+                                        <i class="fas fa-briefcase"></i> Job Title *
+                                    </label>
+                                    <input type="text" id="jobTitle" name="job_title" required 
+                                           placeholder="Software Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label for="location">
+                                        <i class="fas fa-map-marker-alt"></i> Location
+                                    </label>
+                                    <input type="text" id="location" name="location" 
+                                           placeholder="New York, NY">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i> Email *
+                                </label>
+                                <input type="email" id="email" name="email" required 
+                                       value="<%= user.email %>"
+                                       placeholder="john@example.com">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">
+                                        <i class="fas fa-phone"></i> Phone
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" 
+                                           placeholder="+1 (123) 456-7890">
+                                </div>
+                                <div class="form-group">
+                                    <label for="website">
+                                        <i class="fas fa-globe"></i> Website
+                                    </label>
+                                    <input type="url" id="website" name="website" 
+                                           placeholder="https://johndoe.com">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="summary">
+                                    <i class="fas fa-file-alt"></i> Professional Summary *
+                                </label>
+                                <textarea id="summary" name="summary" rows="4" required
+                                          placeholder="Experienced software developer with 5+ years in web application development..."></textarea>
+                                <div class="char-count">
+                                    <span id="summaryChars">0</span>/500 characters
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-next" data-next="experience">
+                                    Next: Experience <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Experience Section (Hidden initially) -->
+                        <div class="form-section" id="experienceSection">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <div>
+                                    <h3>Work Experience</h3>
+                                    <p>Add your professional experience</p>
+                                </div>
+                            </div>
+
+                            <div class="dynamic-list" id="experienceList">
+                                <!-- Experience items will be added here -->
+                                <div class="list-item" data-index="0">
+                                    <div class="item-header">
+                                        <h4>Experience #1</h4>
+                                        <button type="button" class="btn-remove">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Job Title *</label>
+                                        <input type="text" name="experience[0][title]" required 
+                                               placeholder="Senior Developer">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company *</label>
+                                        <input type="text" name="experience[0][company]" required 
+                                               placeholder="TechCorp Inc.">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Start Date *</label>
+                                            <input type="month" name="experience[0][start_date]" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>End Date</label>
+                                            <input type="month" name="experience[0][end_date]">
+                                            <label class="checkbox-label">
+                                                <input type="checkbox" name="experience[0][current]"> 
+                                                Currently working here
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Description</label>
+                                        <textarea name="experience[0][description]" rows="3"
+                                                  placeholder="Responsibilities and achievements..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="add-more">
+                                <button type="button" class="btn-add" id="addExperience">
+                                    <i class="fas fa-plus"></i> Add Another Experience
+                                </button>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-prev" data-prev="personal">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="button" class="btn-next" data-next="education">
+                                    Next: Education <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Education Section (Hidden initially) -->
+                        <div class="form-section" id="educationSection">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h3>Education</h3>
+                                    <p>Add your educational background</p>
+                                </div>
+                            </div>
+
+                            <div class="dynamic-list" id="educationList">
+                                <!-- Education items will be added here -->
+                                <div class="list-item" data-index="0">
+                                    <div class="item-header">
+                                        <h4>Education #1</h4>
+                                        <button type="button" class="btn-remove">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Degree *</label>
+                                        <input type="text" name="education[0][degree]" required 
+                                               placeholder="Bachelor of Science in Computer Science">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Institution *</label>
+                                        <input type="text" name="education[0][institution]" required 
+                                               placeholder="University of Technology">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Graduation Year *</label>
+                                            <input type="number" name="education[0][year]" required 
+                                                   min="1900" max="2030" placeholder="2020">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>GPA</label>
+                                            <input type="text" name="education[0][gpa]" 
+                                                   placeholder="3.8/4.0">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="add-more">
+                                <button type="button" class="btn-add" id="addEducation">
+                                    <i class="fas fa-plus"></i> Add Another Education
+                                </button>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-prev" data-prev="experience">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="button" class="btn-next" data-next="skills">
+                                    Next: Skills <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Skills Section (Hidden initially) -->
+                        <div class="form-section" id="skillsSection">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div>
+                                    <h3>Skills & Expertise</h3>
+                                    <p>Add your key skills and competencies</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-code"></i> Technical Skills</label>
+                                <div class="tags-input" id="technicalSkills">
+                                    <div class="tags-container">
+                                        <!-- Tags will be added here -->
+                                    </div>
+                                    <input type="text" class="tag-input" 
+                                           placeholder="Type a skill and press Enter">
+                                </div>
+                                <div class="hint">Press Enter to add each skill</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-comments"></i> Languages</label>
+                                <div class="tags-input" id="languages">
+                                    <div class="tags-container">
+                                        <!-- Tags will be added here -->
+                                    </div>
+                                    <input type="text" class="tag-input" 
+                                           placeholder="Type a language and press Enter">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label><i class="fas fa-certificate"></i> Certifications</label>
+                                <div class="tags-input" id="certifications">
+                                    <div class="tags-container">
+                                        <!-- Tags will be added here -->
+                                    </div>
+                                    <input type="text" class="tag-input" 
+                                           placeholder="Type a certification and press Enter">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-prev" data-prev="education">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </button>
+                                <button type="button" class="btn-save" id="savePortfolio">
+                                    <i class="fas fa-save"></i> Save & Preview
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Panel: Live Preview -->
+                <div class="preview-panel">
+                    <div class="preview-header">
+                        <h3><i class="fas fa-eye"></i> Live Preview</h3>
+                        <div class="preview-actions">
+                            <button class="btn-refresh" id="refreshPreview">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-container" id="previewContainer">
+                        <!-- Preview will be rendered here based on template -->
+                        <div class="preview-loading">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading preview...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-info">
+                        <p><i class="fas fa-info-circle"></i> Preview updates as you type</p>
+                        <p><i class="fas fa-mobile-alt"></i> Responsive on all devices</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Saving your portfolio...</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Portfolio Saved Successfully!</h3>
+            <p>Your portfolio has been saved. You can now preview or download it.</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="continueEditing">
+                    <i class="fas fa-edit"></i> Continue Editing
+                </button>
+                <button class="btn-primary" id="goToPreview">
+                    <i class="fas fa-eye"></i> Preview Portfolio
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/portfolio-builder.js"></script>
+</body>
+</html>

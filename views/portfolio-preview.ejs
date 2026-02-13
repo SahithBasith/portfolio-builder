@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/portfolio-preview.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Template-specific preview styles */
+        <%= includeTemplateCSS(template) %>
+    </style>
+</head>
+<body class="preview-page <%= template %>">
+    <!-- Header Navigation -->
+    <header class="preview-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-file-contract"></i>
+                    <h1>Portfolio<span>Builder</span></h1>
+                </div>
+                <div class="preview-actions">
+                    <a href="/dashboard" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                    <a href="/portfolio/builder" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Edit Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="preview-container">
+        <div class="container">
+            <div class="preview-header-info">
+                <h2>Portfolio Preview</h2>
+                <p class="template-info">Template: <strong><%= template %></strong></p>
+                <div class="preview-buttons">
+                    <button id="downloadPdf" class="btn btn-success">
+                        <i class="fas fa-download"></i> Download as PDF
+                    </button>
+                    <button onclick="window.print()" class="btn btn-outline">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+
+            <!-- DEBUG INFO (Remove in production) -->
+            <div style="background: #f0f0f0; padding: 10px; margin: 10px 0; border-left: 4px solid #3498db;">
+                <small>DEBUG: Template: <%= template %>, Data exists: <%= portfolio ? 'YES' : 'NO' %></small>
+            </div>
+
+            <!-- Portfolio Content -->
+            <div class="portfolio-content">
+                <!-- Header Section -->
+                <div class="portfolio-header">
+                    <h1><%= portfolio.basics?.name || user.full_name || 'Your Name' %></h1>
+                    <h2><%= portfolio.basics?.title || 'Professional Title' %></h2>
+                    
+                    <div class="contact-info">
+                        <% if (portfolio.basics?.email) { %>
+                            <span><i class="fas fa-envelope"></i> <%= portfolio.basics.email %></span>
+                        <% } %>
+                        <% if (portfolio.basics?.phone) { %>
+                            <span><i class="fas fa-phone"></i> <%= portfolio.basics.phone %></span>
+                        <% } %>
+                        <% if (portfolio.basics?.location) { %>
+                            <span><i class="fas fa-map-marker-alt"></i> <%= portfolio.basics.location %></span>
+                        <% } %>
+                        <% if (portfolio.basics?.website) { %>
+                            <span><i class="fas fa-globe"></i> <%= portfolio.basics.website %></span>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- Professional Summary -->
+                <% if (portfolio.basics?.summary) { %>
+                <div class="section">
+                    <h3>ABOUT ME</h3>
+                    <p><%= portfolio.basics.summary %></p>
+                </div>
+                <% } %>
+
+                <!-- Experience -->
+                <% if (portfolio.experience && portfolio.experience.length > 0) { %>
+                <div class="section">
+                    <h3>EXPERIENCE</h3>
+                    <% portfolio.experience.forEach(exp => { %>
+                    <div class="experience-item">
+                        <h4><%= exp.jobTitle || 'Job Title' %></h4>
+                        <p class="company"><%= exp.company || 'Company' %></p>
+                        <% if (exp.startDate || exp.endDate) { %>
+                        <p class="duration">
+                            <%= formatDate(exp.startDate) %> - <%= exp.current ? 'Present' : formatDate(exp.endDate) %>
+                        </p>
+                        <% } %>
+                        <% if (exp.description) { %>
+                        <p><%= exp.description %></p>
+                        <% } %>
+                    </div>
+                    <% }); %>
+                </div>
+                <% } %>
+
+                <!-- Education -->
+                <% if (portfolio.education && portfolio.education.length > 0) { %>
+                <div class="section">
+                    <h3>EDUCATION</h3>
+                    <% portfolio.education.forEach(edu => { %>
+                    <div class="education-item">
+                        <h4><%= edu.degree || 'Degree' %></h4>
+                        <p class="institution"><%= edu.institution || 'Institution' %></p>
+                        <% if (edu.startDate || edu.endDate) { %>
+                        <p class="duration">
+                            <%= formatDate(edu.startDate) %> - <%= formatDate(edu.endDate) %>
+                        </p>
+                        <% } %>
+                        <% if (edu.gpa) { %>
+                        <p>GPA: <%= edu.gpa %></p>
+                        <% } %>
+                    </div>
+                    <% }); %>
+                </div>
+                <% } %>
+
+                <!-- Skills -->
+                <% if (portfolio.skills && portfolio.skills.length > 0) { %>
+                <div class="section">
+                    <h3>SKILLS</h3>
+                    <div class="skills-list">
+                        <% portfolio.skills.forEach(skill => { %>
+                        <span class="skill-tag"><%= skill.name || 'Skill' %></span>
+                        <% }); %>
+                    </div>
+                </div>
+                <% } %>
+
+                <!-- Projects -->
+                <% if (portfolio.projects && portfolio.projects.length > 0) { %>
+                <div class="section">
+                    <h3>PROJECTS</h3>
+                    <% portfolio.projects.forEach(project => { %>
+                    <div class="project-item">
+                        <h4><%= project.name || 'Project Name' %></h4>
+                        <% if (project.description) { %>
+                        <p><%= project.description %></p>
+                        <% } %>
+                        <% if (project.technologies) { %>
+                        <p><strong>Technologies:</strong> <%= project.technologies %></p>
+                        <% } %>
+                    </div>
+                    <% }); %>
+                </div>
+                <% } %>
+
+                <!-- No Data Message -->
+                <% if (!portfolio.basics?.summary && 
+                      (!portfolio.experience || portfolio.experience.length === 0) && 
+                      (!portfolio.education || portfolio.education.length === 0)) { %>
+                <div class="no-data-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>No portfolio data found. Please go back and fill in your portfolio details.</p>
+                    <a href="/portfolio/builder" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Fill Portfolio Details
+                    </a>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/portfolio-preview.js"></script>
+    <script>
+        // Download PDF functionality
+        document.getElementById('downloadPdf')?.addEventListener('click', function() {
+            const btn = this;
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+            btn.disabled = true;
+            
+            fetch('/api/generate-pdf', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Redirect to download page
+                    window.location.href = '/portfolio/download';
+                } else {
+                    alert('Error: ' + data.error);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to generate PDF');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

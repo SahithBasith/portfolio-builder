@@ -1,0 +1,621 @@
+/* Portfolio Preview Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8fafc;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.preview-header {
+    background: white;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 28px;
+    color: #667eea;
+}
+
+.logo h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.logo span {
+    color: #667eea;
+}
+
+/* Preview Actions */
+.preview-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-back, .btn-edit {
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-back {
+    background: #edf2f7;
+    color: #4a5568;
+}
+
+.btn-back:hover {
+    background: #e2e8f0;
+}
+
+.btn-edit {
+    background: #667eea;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+/* User Menu */
+.user-menu {
+    flex-shrink: 0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: #f7fafc;
+    border-radius: 50px;
+    border: 2px solid #edf2f7;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    background: #667eea;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 14px;
+}
+
+.user-email {
+    font-size: 12px;
+    color: #718096;
+}
+
+/* Main Preview Container */
+.preview-container {
+    padding: 30px 0;
+    min-height: calc(100vh - 100px);
+}
+
+/* Preview Controls */
+.preview-controls {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.control-group h2 {
+    font-size: 24px;
+    color: #2d3748;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.template-info {
+    color: #718096;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.template-name {
+    font-weight: 600;
+    color: #667eea;
+}
+
+.control-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn-download, .btn-print {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-download {
+    background: #48bb78;
+    color: white;
+}
+
+.btn-download:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+}
+
+.btn-print {
+    background: #edf2f7;
+    color: #4a5568;
+}
+
+.btn-print:hover {
+    background: #e2e8f0;
+}
+
+.size-controls {
+    display: flex;
+    gap: 8px;
+    background: #f7fafc;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.size-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    background: none;
+    color: #718096;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.size-btn.active {
+    background: white;
+    color: #667eea;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Portfolio Preview */
+.portfolio-preview {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.portfolio-content {
+    padding: 40px;
+    min-height: 800px;
+    background: #fff;
+}
+
+/* Template Styles (will be overridden by specific template styles) */
+.portfolio-content {
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+}
+
+.portfolio-content h1 {
+    color: #2d3748;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.portfolio-content h2 {
+    color: #4a5568;
+    font-size: 24px;
+    margin: 30px 0 15px;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 8px;
+}
+
+.portfolio-content h3 {
+    color: #2d3748;
+    font-size: 20px;
+    margin: 20px 0 10px;
+}
+
+/* Download Options */
+.download-options {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.download-options h3 {
+    font-size: 22px;
+    color: #2d3748;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.option-card {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.option-card:hover {
+    border-color: #667eea;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.1);
+}
+
+.option-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: white;
+    font-size: 28px;
+}
+
+.option-card h4 {
+    font-size: 20px;
+    color: #2d3748;
+    margin-bottom: 10px;
+}
+
+.option-card p {
+    color: #718096;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.option-btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.option-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.pdf-btn {
+    background: #e53e3e;
+    color: white;
+}
+
+.pdf-btn:hover:not(:disabled) {
+    background: #c53030;
+}
+
+.word-btn {
+    background: #2b6cb0;
+    color: white;
+}
+
+.image-btn {
+    background: #38a169;
+    color: white;
+}
+
+/* Tips Section */
+.tips-section {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.tips-section h3 {
+    font-size: 22px;
+    color: #2d3748;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.tip {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 25px;
+    border-left: 4px solid #667eea;
+}
+
+.tip i {
+    font-size: 24px;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.tip h4 {
+    font-size: 18px;
+    color: #2d3748;
+    margin-bottom: 10px;
+}
+
+.tip p {
+    color: #718096;
+    line-height: 1.5;
+}
+
+/* Modals */
+.loading-modal, .success-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.loading-content, .success-content {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.spinner {
+    font-size: 48px;
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.loading-content h3 {
+    font-size: 24px;
+    color: #2d3748;
+    margin-bottom: 15px;
+}
+
+.loading-content p {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 14px;
+    color: #718096;
+}
+
+.success-icon {
+    font-size: 64px;
+    color: #48bb78;
+    margin-bottom: 20px;
+}
+
+.success-content h3 {
+    font-size: 24px;
+    color: #2d3748;
+    margin-bottom: 15px;
+}
+
+.success-content p {
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.file-info {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.success-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .preview-actions {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .control-group {
+        justify-content: center;
+    }
+    
+    .preview-controls {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .portfolio-content {
+        padding: 20px;
+    }
+    
+    .success-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .btn-download, .btn-print {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .loading-content, .success-content {
+        padding: 30px 20px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .preview-header,
+    .preview-controls,
+    .download-options,
+    .tips-section {
+        display: none !important;
+    }
+    
+    .portfolio-preview {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .portfolio-content {
+        padding: 0;
+        min-height: auto;
+    }
+    
+    body {
+        background: white;
+    }
+}

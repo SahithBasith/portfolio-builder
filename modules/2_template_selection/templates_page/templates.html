@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Template | Portfolio Builder Pro</title>
+   <link rel="stylesheet" href="css/templates.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="/public/images/favicon.ico">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-file-contract"></i>
+                    <h1>Portfolio<span>Builder</span></h1>
+                </div>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name" id="userName">Loading...</span>
+                            <span class="user-email" id="userEmail">Loading...</span>
+                        </div>
+                        <button class="dropdown-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="/profile"><i class="fas fa-user-cog"></i> My Profile</a>
+                        <a href="/my-portfolios"><i class="fas fa-folder"></i> My Portfolios</a>
+                        <div class="divider"></div>
+                        <a href="/api/auth/logout" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="templates-page">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="breadcrumb">
+                    <a href="/dashboard">Dashboard</a> / <span>Choose Template</span>
+                </div>
+                <h1>Choose Your Portfolio Template</h1>
+                <p class="page-subtitle">Select a professional template that matches your style and industry</p>
+            </div>
+
+            <!-- Template Categories -->
+            <div class="template-categories">
+                <button class="category-btn active" data-category="all">
+                    <i class="fas fa-th"></i> All Templates
+                </button>
+                <button class="category-btn" data-category="simple">
+                    <i class="fas fa-briefcase"></i> Simple Professional
+                </button>
+                <button class="category-btn" data-category="modern">
+                    <i class="fas fa-palette"></i> Modern Designer
+                </button>
+                <button class="category-btn" data-category="corporate">
+                    <i class="fas fa-building"></i> Corporate Resume
+                </button>
+            </div>
+
+            <!-- Template Grid -->
+            <div class="template-grid">
+                <!-- Template 1: Simple Professional -->
+                <div class="template-card" data-template="simple" data-category="simple">
+                    <div class="template-preview">
+                        <div class="preview-container">
+                            <!-- Preview design -->
+                            <div class="preview-design simple-design">
+                                <div class="preview-header">
+                                    <div class="preview-avatar"></div>
+                                    <div class="preview-name">John Doe</div>
+                                    <div class="preview-title">Web Developer</div>
+                                </div>
+                                <div class="preview-content">
+                                    <div class="preview-section">
+                                        <div class="section-title">Experience</div>
+                                        <div class="section-item">
+                                            <div class="item-title">Senior Developer</div>
+                                            <div class="item-company">TechCorp Inc.</div>
+                                        </div>
+                                    </div>
+                                    <div class="preview-section">
+                                        <div class="section-title">Education</div>
+                                        <div class="section-item">
+                                            <div class="item-title">B.Sc Computer Science</div>
+                                            <div class="item-company">University Name</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-badge popular">
+                            <i class="fas fa-star"></i> Most Popular
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3 class="template-name">Simple Professional</h3>
+                        <p class="template-description">
+                            Clean, minimalist design perfect for all industries. Focuses on content clarity.
+                        </p>
+                        <div class="template-features">
+                            <span><i class="fas fa-check"></i> Single Column</span>
+                            <span><i class="fas fa-check"></i> Easy to Customize</span>
+                            <span><i class="fas fa-check"></i> ATS Friendly</span>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn-preview" data-template="simple">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn-select" data-template="simple">
+                                <i class="fas fa-check"></i> Select Template
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 2: Modern Designer -->
+                <div class="template-card" data-template="modern" data-category="modern">
+                    <div class="template-preview">
+                        <div class="preview-container">
+                            <!-- Preview design -->
+                            <div class="preview-design modern-design">
+                                <div class="modern-header">
+                                    <div class="modern-avatar"></div>
+                                    <div class="modern-info">
+                                        <div class="modern-name">Sarah Johnson</div>
+                                        <div class="modern-title">UI/UX Designer</div>
+                                    </div>
+                                </div>
+                                <div class="modern-content">
+                                    <div class="modern-skills">
+                                        <span class="skill-tag">Figma</span>
+                                        <span class="skill-tag">Adobe XD</span>
+                                        <span class="skill-tag">Sketch</span>
+                                    </div>
+                                    <div class="modern-projects">
+                                        <div class="project-item">Mobile App Redesign</div>
+                                        <div class="project-item">Website UI Kit</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-badge new">
+                            <i class="fas fa-bolt"></i> New
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3 class="template-name">Modern Designer</h3>
+                        <p class="template-description">
+                            Creative layout with color accents. Ideal for designers and creative professionals.
+                        </p>
+                        <div class="template-features">
+                            <span><i class="fas fa-check"></i> Two Columns</span>
+                            <span><i class="fas fa-check"></i> Color Customization</span>
+                            <span><i class="fas fa-check"></i> Project Gallery</span>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn-preview" data-template="modern">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn-select" data-template="modern">
+                                <i class="fas fa-check"></i> Select Template
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 3: Corporate Resume -->
+                <div class="template-card" data-template="corporate" data-category="corporate">
+                    <div class="template-preview">
+                        <div class="preview-container">
+                            <!-- Preview design -->
+                            <div class="preview-design corporate-design">
+                                <div class="corporate-header">
+                                    <div class="corporate-name">Michael Chen</div>
+                                    <div class="corporate-title">Project Manager</div>
+                                    <div class="corporate-contact">
+                                        <span>email@example.com</span>
+                                        <span>+1 234 567 8900</span>
+                                    </div>
+                                </div>
+                                <div class="corporate-content">
+                                    <div class="corporate-section">
+                                        <div class="section-header">
+                                            <i class="fas fa-briefcase"></i>
+                                            <h4>Professional Experience</h4>
+                                        </div>
+                                        <div class="section-item">
+                                            <div class="item-title">Project Manager</div>
+                                            <div class="item-company">Global Solutions Ltd.</div>
+                                        </div>
+                                    </div>
+                                    <div class="corporate-section">
+                                        <div class="section-header">
+                                            <i class="fas fa-graduation-cap"></i>
+                                            <h4>Education</h4>
+                                        </div>
+                                        <div class="section-item">
+                                            <div class="item-title">MBA</div>
+                                            <div class="item-company">Business School</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-badge professional">
+                            <i class="fas fa-award"></i> Professional
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3 class="template-name">Corporate Resume</h3>
+                        <p class="template-description">
+                            Formal and structured layout. Best for corporate jobs and executive positions.
+                        </p>
+                        <div class="template-features">
+                            <span><i class="fas fa-check"></i> Formal Layout</span>
+                            <span><i class="fas fa-check"></i> Executive Style</span>
+                            <span><i class="fas fa-check"></i> ATS Optimized</span>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn-preview" data-template="corporate">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button class="btn-select" data-template="corporate">
+                                <i class="fas fa-check"></i> Select Template
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template 4: Academic (Coming Soon) -->
+                <div class="template-card coming-soon">
+                    <div class="template-preview">
+                        <div class="preview-container">
+                            <div class="coming-soon-overlay">
+                                <i class="fas fa-clock"></i>
+                                <span>Coming Soon</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3 class="template-name">Academic Portfolio</h3>
+                        <p class="template-description">
+                            Designed for researchers, academics, and PhD candidates with publication sections.
+                        </p>
+                        <div class="template-features">
+                            <span><i class="fas fa-clock"></i> Publication List</span>
+                            <span><i class="fas fa-clock"></i> Research Focus</span>
+                            <span><i class="fas fa-clock"></i> Conference Talks</span>
+                        </div>
+                        <div class="template-actions">
+                            <button class="btn-disabled" disabled>
+                                <i class="fas fa-clock"></i> Coming Soon
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Section -->
+            <div class="help-section">
+                <div class="help-card">
+                    <div class="help-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="help-content">
+                        <h3>Need Help Choosing?</h3>
+                        <p>Our templates are optimized for different industries. Here's a quick guide:</p>
+                        <div class="help-tips">
+                            <div class="tip">
+                                <strong>Simple Professional:</strong> Best for general use, IT, engineering
+                            </div>
+                            <div class="tip">
+                                <strong>Modern Designer:</strong> Ideal for designers, artists, creatives
+                            </div>
+                            <div class="tip">
+                                <strong>Corporate Resume:</strong> Perfect for business, management, corporate jobs
+                            </div>
+                        </div>
+                        <p>You can always change your template later!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Preview Modal -->
+    <div class="modal-overlay" id="previewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Template Preview</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Preview content will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelPreview">Cancel</button>
+                <button class="btn-primary" id="confirmSelect">Select This Template</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading template...</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/js/templates.js"></script>
+</body>
+</html>

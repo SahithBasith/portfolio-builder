@@ -22,7 +22,14 @@
                     <i class="fas fa-file-pdf"></i>
                     <div>
                         <h3>Portfolio PDF</h3>
-                        <p>portfolio_<%= user.full_name?.replace(/\s+/g, '_') || 'user' %>.pdf</p>
+                        <% if (recentFiles && recentFiles.length > 0) { %>
+                            <a href="<%= recentFiles[0].path %>" class="btn-primary" download>
+                                <i class="fas fa-download"></i> Download PDF
+                            </a>
+                            <p><%= recentFiles[0].name %></p>
+                        <% } else { %>
+                            <p>No PDF found. Please generate your portfolio.</p>
+                        <% } %>
                     </div>
                 </div>
                 
